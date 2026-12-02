@@ -295,12 +295,6 @@
       gap: 20px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -349,41 +343,29 @@
       font-size: 0.95rem;
     }
 
-    /* Gallery Cards */
-    .photo-card {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* Featured Photo Card */
+    .spotlight-photo-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: center;
     }
 
-    .photo-card-img {
+    .spotlight-photo-img {
       width: 100%;
-      height: 300px;
-      border-radius: 14px;
+      height: 280px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #0f172a;
     }
 
-    .photo-card-img img {
+    .spotlight-photo-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
       display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .photo-card:hover .photo-card-img img {
-      transform: scale(1.04);
-    }
-
-    .photo-caption {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-      padding: 0 4px 4px;
     }
 
     /* Interactive Smart Hub */
@@ -460,8 +442,11 @@
         grid-template-columns: 1fr;
         padding-top: 48px;
       }
-      .grid-2, .grid-3 {
+      .grid-2, .spotlight-photo-card {
         grid-template-columns: 1fr;
+      }
+      .spotlight-photo-img {
+        height: 300px;
       }
       .nav-links {
         display: none;
@@ -479,7 +464,7 @@
       <ul class="nav-links">
         <li><a href="#journey">Journey</a></li>
         <li><a href="#passions">Passions</a></li>
-        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#picture">Picture</a></li>
         <li><a href="#smart-hub">Smart Hub</a></li>
         <li><a href="#connect">Connect</a></li>
       </ul>
@@ -503,14 +488,14 @@
           <a href="https://www.facebook.com/share/1AHHNuv3ks/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Visit Facebook Profile
           </a>
-          <a href="#gallery" class="btn btn-secondary">View Photos</a>
+          <a href="#picture" class="btn btn-secondary">View Picture</a>
         </div>
       </div>
 
       <aside class="smart-card" aria-label="Quick Profile Card">
         <div class="profile-header">
           <div class="photo-frame">
-            <img src="1000017069.jpg" alt="Sazid Reza" />
+            <img src="1000025773.jpg" alt="Sazid Reza" />
           </div>
           <div>
             <h2>Sazid Reza</h2>
@@ -593,31 +578,24 @@
       </div>
     </section>
 
-    <!-- Photo Gallery -->
-    <section id="gallery">
+    <!-- Picture Spotlight -->
+    <section id="picture">
       <div class="section-head">
-        <span>Snapshots</span>
-        <h3>Photo Gallery</h3>
+        <span>Featured Picture</span>
+        <h3>Sazid Reza</h3>
       </div>
-      <div class="grid-3">
-        <article class="card photo-card">
-          <div class="photo-card-img">
-            <img src="1000017069.jpg" alt="Sazid Reza portrait" />
-          </div>
-          <div class="photo-caption">Latest Portrait</div>
-        </article>
-        <article class="card photo-card">
-          <div class="photo-card-img">
-            <img src="1000016839.heic" alt="Sazid Reza in blue panjabi" />
-          </div>
-          <div class="photo-caption">Traditional Style</div>
-        </article>
-        <article class="card photo-card">
-          <div class="photo-card-img">
-            <img src="1000028546.jpg" alt="Sazid Reza outdoors" />
-          </div>
-          <div class="photo-caption">Outdoor Ride</div>
-        </article>
+      <div class="card spotlight-photo-card">
+        <div class="spotlight-photo-img">
+          <img src="1000025773.jpg" alt="Sazid Reza in pool wearing sunglasses" />
+        </div>
+        <div>
+          <span class="tag tag-blue">Sazid Reza</span>
+          <h4>Meherpur Roots • Rajshahi Journey</h4>
+          <p>
+            Featured picture on my smart website. Connect with me on Facebook for updates,
+            conversations, and sharing moments around cricket, gardening, and student life.
+          </p>
+        </div>
       </div>
     </section>
 
