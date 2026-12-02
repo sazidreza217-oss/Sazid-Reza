@@ -213,13 +213,13 @@
     }
 
     .photo-frame {
-      width: 86px;
-      height: 86px;
+      width: 92px;
+      height: 92px;
       border-radius: 20px;
       overflow: hidden;
       flex-shrink: 0;
-      border: 2px solid rgba(16, 185, 129, 0.55);
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.22);
+      border: 2px solid rgba(56, 189, 248, 0.6);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
       background: #0f172a;
     }
 
@@ -227,7 +227,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: center 20%;
       display: block;
     }
 
@@ -295,6 +295,12 @@
       gap: 20px;
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -343,29 +349,41 @@
       font-size: 0.95rem;
     }
 
-    /* Gallery Card */
-    .gallery-card {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 24px;
-      align-items: center;
+    /* Gallery Cards */
+    .photo-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .gallery-photo {
+    .photo-card-img {
       width: 100%;
-      height: 260px;
-      border-radius: 16px;
+      height: 300px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #0f172a;
     }
 
-    .gallery-photo img {
+    .photo-card-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: center 20%;
       display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover .photo-card-img img {
+      transform: scale(1.04);
+    }
+
+    .photo-caption {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 0 4px 4px;
     }
 
     /* Interactive Smart Hub */
@@ -437,19 +455,13 @@
       gap: 12px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
         padding-top: 48px;
       }
-      .grid-2 {
+      .grid-2, .grid-3 {
         grid-template-columns: 1fr;
-      }
-      .gallery-card {
-        grid-template-columns: 1fr;
-      }
-      .gallery-photo {
-        height: 300px;
       }
       .nav-links {
         display: none;
@@ -467,6 +479,7 @@
       <ul class="nav-links">
         <li><a href="#journey">Journey</a></li>
         <li><a href="#passions">Passions</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#smart-hub">Smart Hub</a></li>
         <li><a href="#connect">Connect</a></li>
       </ul>
@@ -490,14 +503,14 @@
           <a href="https://www.facebook.com/share/1AHHNuv3ks/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Visit Facebook Profile
           </a>
-          <a href="#smart-hub" class="btn btn-secondary">Smart Spotlight</a>
+          <a href="#gallery" class="btn btn-secondary">View Photos</a>
         </div>
       </div>
 
       <aside class="smart-card" aria-label="Quick Profile Card">
         <div class="profile-header">
           <div class="photo-frame">
-            <img src="1000016839.heic" alt="Sazid Reza" />
+            <img src="1000017069.jpg" alt="Sazid Reza" />
           </div>
           <div>
             <h2>Sazid Reza</h2>
@@ -580,24 +593,31 @@
       </div>
     </section>
 
-    <!-- Featured Photo -->
-    <section>
+    <!-- Photo Gallery -->
+    <section id="gallery">
       <div class="section-head">
-        <span>Featured Portrait</span>
-        <h3>Snapshot</h3>
+        <span>Snapshots</span>
+        <h3>Photo Gallery</h3>
       </div>
-      <div class="card gallery-card">
-        <div class="gallery-photo">
-          <img src="1000016839.heic" alt="Sazid Reza portrait" />
-        </div>
-        <div>
-          <span class="tag tag-blue">Sazid Reza</span>
-          <h4>Home in Meherpur • New Chapter in Rajshahi</h4>
-          <p>
-            A personal snapshot featured on my smart website. Connect with me directly on Facebook
-            for updates, chats, and sharing moments around cricket, gardening, and student life.
-          </p>
-        </div>
+      <div class="grid-3">
+        <article class="card photo-card">
+          <div class="photo-card-img">
+            <img src="1000017069.jpg" alt="Sazid Reza portrait" />
+          </div>
+          <div class="photo-caption">Latest Portrait</div>
+        </article>
+        <article class="card photo-card">
+          <div class="photo-card-img">
+            <img src="1000016839.heic" alt="Sazid Reza in blue panjabi" />
+          </div>
+          <div class="photo-caption">Traditional Style</div>
+        </article>
+        <article class="card photo-card">
+          <div class="photo-card-img">
+            <img src="1000028546.jpg" alt="Sazid Reza outdoors" />
+          </div>
+          <div class="photo-caption">Outdoor Ride</div>
+        </article>
       </div>
     </section>
 
